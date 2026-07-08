@@ -121,44 +121,33 @@ def create_record(inputs, prediction_label, risk, probability, recommendation):
 
 def save_record(record):
     df = pd.DataFrame([record])
-    if os.path.exists(DATA_FILE):
+    if os.path.exists(DATA_FILE) and os.path.getsize(DATA_FILE) > 0:
         df.to_csv(DATA_FILE, mode="a", header=False, index=False)
     else:
         df.to_csv(DATA_FILE, index=False)
 
 
 def load_history():
-    if os.path.exists(DATA_FILE):
+    if os.path.exists(DATA_FILE) and os.path.getsize(DATA_FILE) > 0:
         return pd.read_csv(DATA_FILE)
     return pd.DataFrame()
 
 
 model, scaler = load_artifacts()
 
-st.set_page_config(page_title="Phase 2 Kidney Health Agent",
+st.set_page_config(page_title="Kidney Health Agent",
                    page_icon="🩺",
                    layout="wide")
 
-st.title("🩺 Phase 2: Intelligent Kidney Health Monitoring Agent")
+st.markdown("<h1 style='text-align: center;'>🩺 Intelligent Kidney Health Monitoring Agent</h1>", unsafe_allow_html=True)
 
 st.markdown(
     "Use this agent to assess kidney disease risk, generate evidence-based diagnostic guidance, "
     "and maintain a secure patient monitoring history."
 )
 
-with st.sidebar:
-    st.header("Agent Summary")
-    st.write(
-        "Enter patient details and clinical measurements, then click Predict to generate a kidney disease risk assessment and personalized recommendations."
-    )
-    st.write("---")
-    st.write("**What it does:**")
-    st.write("- Predicts CKD risk with a trained model")
-    st.write("- Generates diagnostic and lifestyle recommendations")
-    st.write("- Saves patient monitoring records to CSV")
-    st.write("- Displays historical records and download option")
 
-with st.expander("About this phase 2 agent"):
+with st.expander("About this agent"):
     st.write(
         "This intelligent agent interprets patient vitals, lab ratios, and comorbidities to classify kidney disease risk and provide tailored next-step guidance."
     )
